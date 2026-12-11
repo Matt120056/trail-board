@@ -19,23 +19,28 @@
 
         <form id="task-form">
           <label for="task-input">New job:</label>
-          <input
-            type="text"
-            id="task-input"
-            name="title"
-            placeholder="Enter a new task"
-            required
-          />
-
-          <label for="category-select">Category:</label>
-          <select id="category-select" name="category">
-            <option value="1">Clearing</option>
-            <option value="2">Repair</option>
-            <option value="3">Signage</option>
-            <option value="4">Safety</option>
-          </select>
-
-          <button type="submit">Add job</button>
+        
+          <div class="row">
+            <input
+              type="text"
+              id="task-input"
+              name="title"
+              placeholder="Enter a new task"
+              required
+            />
+        
+            <div>
+              <label for="category-select">Category:</label>
+              <select id="category-select" name="category">
+                <option value="1">Clearing</option>
+                <option value="2">Repair</option>
+                <option value="3">Signage</option>
+                <option value="4">Safety</option>
+              </select>
+            </div>
+        
+            <button type="submit" class="btn">Add job</button>
+          </div>
         </form>
 
         <ul id="task-list"></ul>

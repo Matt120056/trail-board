@@ -72,4 +72,24 @@ h2 {
   background: #16452b;
 }
 
+  /* 7. Layout*/
+
+.row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.row input {
+  flex: 1;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+
 
