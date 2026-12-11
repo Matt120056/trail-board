@@ -91,5 +91,21 @@ main {
   padding: 1rem;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  main {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  #board {
+    grid-row: span 2;
+  }
+}
+
+
 
 
