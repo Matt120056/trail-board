@@ -3,16 +3,22 @@
 ## MoSCoW
 
 **Must**
--
+- Add new trail maintenance jobs.
+- Display a list of maintenance jobs.
+- Allow users to mark jobs as completed using checkboxes
 
 **Should**
--
+- Include a category dropdown for each job (Clearing, Repair, Signage, Safety).
+- Allow users to filter jobs by category.
+- Display category labels beside each job.
+- Allow users to delete jobs
 
 **Could**
--
+- Add colour-coded categories to make jobs easier to identify.
 
 **Won't**
--
+- Include user accounts or login features.
+- Include GPS tracking or interactive trail maps.
 
 ## Wireframe (phone)
 
