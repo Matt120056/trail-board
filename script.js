@@ -8,6 +8,13 @@ const formMessage = document.querySelector("#form-message");
 
 console.log("Trail Board loaded. Form found?", form !== null);
 
+function updateTaskCount() {
+  const totalTasks = document.querySelectorAll("#task-list li").length;
+  const completedTasks = document.querySelectorAll("#task-list li.done").length;
+
+  taskCount.textContent = `${completedTasks} of ${totalTasks} done`;
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -25,10 +32,39 @@ form.addEventListener("submit", (event) => {
 
   const li = document.createElement("li");
   li.className = "card";
-  li.textContent = `${taskName} (${categoryName})`;
+
+  const span = document.createElement("span");
+  span.textContent = `${taskName} (${categoryName})`;
+
+  li.appendChild(span);
+
+  const doneButton = document.createElement("button");
+  doneButton.textContent = "Done";
+  doneButton.type = "button";
+  doneButton.className = "btn";
+
+  doneButton.addEventListener("click", () => {
+    li.classList.toggle("done");
+    updateTaskCount();
+  });
+
+  li.appendChild(doneButton);
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+  deleteButton.type = "button";
+  deleteButton.className = "btn btn-danger";
+
+  deleteButton.addEventListener("click", () => {
+    li.remove();
+    updateTaskCount();
+  });
+
+  li.appendChild(deleteButton);
 
   taskList.appendChild(li);
 
   taskInput.value = "";
 
+  updateTaskCount();
 });

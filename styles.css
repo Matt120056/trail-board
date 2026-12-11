@@ -2,7 +2,7 @@
 :root {
     --birch: #f7f3e8;
     --forest: #1f5d3a;
-    --trail: #b8520f;
+    --trail: #5b2c6f;
     --ink: #1e2a22;
     --muted: #4d5c52;
     --card: #ffffff;
@@ -104,6 +104,16 @@ img {
   #board {
     grid-row: span 2;
   }
+}
+
+.btn-danger {
+  background: var(--trail);
+  color: #ffffff;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--muted);
 }
 
 
