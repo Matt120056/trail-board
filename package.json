@@ -1,0 +1,24 @@
+{
+  "name": "trail_board",
+  "version": "1.0.0",
+  "description": "Built by Matt Pheaton for the Sudbury Trail Crew. Trail of the week: Wolfridge Trail",
+  "main": "backup.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+  "hello": "node hello.js"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Matt120056/trail-board.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Matt120056/trail-board/issues"
+  },
+  "homepage": "https://github.com/Matt120056/trail-board#readme"
+}
