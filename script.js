@@ -5,8 +5,8 @@ const categorySelect = document.querySelector("#category-select");
 const taskList = document.querySelector("#task-list");
 const taskCount = document.querySelector("#task-count");
 const formMessage = document.querySelector("#form-message");
+const loadSampleButton = document.querySelector("#load-sample");
 const loadMessage = document.querySelector("#load-message");
-const loadButton = document.querySelector("#load-samples");
 
 console.log("Trail Board loaded. Form found?", form !== null);
 
@@ -17,9 +17,9 @@ function updateTaskCount() {
   taskCount.textContent = `${completedTasks} of ${totalTasks} done`;
 }
 
-function addTaskToPage(taskName, categoryName) {
+function addTaskToPage(taskName, categoryName, completed = false) {
   const li = document.createElement("li");
-  li.className = "card";
+  li.className = completed ? "card done" : "card";
 
   const span = document.createElement("span");
   span.textContent = `${taskName} (${categoryName})`;
@@ -76,9 +76,9 @@ form.addEventListener("submit", (event) => {
 });
 
 async function loadSampleTasks() {
-  try {
-    loadMessage.textContent = "Loading sample tasks...";
+  loadMessage.textContent = "Loading…";
 
+  try {
     const response = await fetch(
       "https://jsonplaceholder.typicode.com/todos?_limit=5"
     );
@@ -89,19 +89,21 @@ async function loadSampleTasks() {
 
     const todos = await response.json();
 
-    todos.forEach((todo) => {
-      addTaskToPage(todo.title, "Sample");
-    });
+    for (const todo of todos) {
+      addTaskToPage(todo.title, "Clearing", todo.completed);
+    }
 
-    loadMessage.textContent = "Sample tasks loaded successfully.";
+    loadMessage.textContent = `Loaded ${todos.length} sample tasks.`;
   } catch (error) {
-    loadMessage.textContent = "Could not load tasks: " + error.message;
+    loadMessage.textContent =
+      "Sorry, we couldn't load the sample tasks. Please try again. " +
+      error.message;
   }
 }
 
-if (loadButton) {
-  loadButton.addEventListener("click", loadSampleTasks);
-}
+loadSampleButton.addEventListener("click", () => {
+  loadSampleTasks();
+});
 
 async function sendTask() {
   const task = {
