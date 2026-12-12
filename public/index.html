@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trail Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>WolfRidge Trail</h1>
+      <p>Enter The Wild!</p>
+    </header>
+
+    <main>
+      <section id="board">
+        <h2>Today's jobs</h2>
+
+        <form id="task-form">
+          <label for="task-input">New job:</label>
+        
+          <div class="row">
+            <input
+              type="text"
+              id="task-input"
+              name="title"
+              placeholder="Enter a new task"
+              required
+            />
+        
+            <div>
+              <label for="category-select">Category:</label>
+              <select id="category-select" name="category">
+                <option value="1">Clearing</option>
+                <option value="2">Repair</option>
+                <option value="3">Signage</option>
+                <option value="4">Safety</option>
+              </select>
+            </div>
+        
+            <button type="submit" class="btn">Add job</button>
+            <button type="button" id="load-samples" class="btn">
+              Load sample tasks
+            </button>
+            
+            <p id="load-message"></p>
+          </div>
+        </form>
+        <button id="load-sample" type="button" class="btn">Load sample tasks</button>
+        <p id="load-message"></p>
+        <ul id="task-list"></ul>
+
+        <p id="task-count">0 of 0 done</p>
+
+        <p id="form-message"></p>
+      </section>
+
+      <section id="about">
+        <h2>About WolfRidge Trail</h2>
+        <p>
+          Our trail is a place where folks can come to experience true bliss and be one with nature
+        </p>
+
+        <img
+        src="images/trail.jpg"
+        alt="A scenic walking trail surrounded by trees and greenery."
+        />
+      </section>
+
+      <aside>
+        <p>Safety tip: Always stay on marked trails and bring water... lots of water.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Built by Matt Pheaton</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

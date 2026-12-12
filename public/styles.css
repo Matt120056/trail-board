@@ -1,0 +1,121 @@
+/* 1. Variables */
+:root {
+    --birch: #f7f3e8;
+    --forest: #1f5d3a;
+    --trail: #5b2c6f;
+    --ink: #1e2a22;
+    --muted: #4d5c52;
+    --card: #ffffff;
+    --radius: 0.75rem;
+  }
+  
+  /* 2. Reset and base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--birch);
+  }
+  
+  /* 3. Header and footer */
+  header, footer {
+    padding: 1rem;
+    color: var(--birch);
+    background: var(--forest);
+  }
+
+  /* 4. Heading style */
+h1, h2 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 3px solid var(--trail);
+  padding-bottom: 0.5rem;
+}
+
+  /* 5. cards and buttons */
+
+.card {
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  background: var(--card);
+  border: 1px solid #d6dfd4;
+  border-radius: var(--radius);
+}
+
+.btn {
+  background: var(--forest);
+  color: var(--birch);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #16452b;
+}
+
+  /* 7. Layout*/
+
+.row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.row input {
+  flex: 1;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  main {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  #board {
+    grid-row: span 2;
+  }
+}
+
+.btn-danger {
+  background: var(--trail);
+  color: #ffffff;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+
+
+
